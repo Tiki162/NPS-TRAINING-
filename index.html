@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NPS Training">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>NPS TRAINING</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--line:#303030;--red:#ed1c2e;--white:#f5f5f5;--muted:#a7a7a7;--green:#76d49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+header{padding:20px 18px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#171717,#080808)}
+.brand{font-size:12px;letter-spacing:4px;color:#bbb;font-weight:800}.brand b{color:var(--red)}h1{font-size:29px;letter-spacing:1px;margin:5px 0 3px;font-weight:950}.tag{font-size:11px;letter-spacing:2px;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.tab{background:#171717;border:1px solid var(--line);border-radius:10px;color:#bbb;padding:11px 4px;font-size:12px;font-weight:750}.tab.active{background:var(--red);border-color:var(--red);color:white}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--red);font-weight:900;text-transform:uppercase}.daytitle{font-size:23px;font-weight:900;margin:5px 0}.sub{font-size:12px;color:var(--muted);line-height:1.45}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border:1px solid #4a2428;color:#ff7882;background:#271215;border-radius:99px;padding:6px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+button{cursor:pointer;font:inherit}.primary{background:var(--red);color:white;border:0;border-radius:10px;padding:12px 15px;font-weight:850}.secondary{background:#242424;color:white;border:1px solid #414141;border-radius:10px;padding:10px 12px;font-weight:750}.ghost{background:transparent;color:#ddd;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:11px}.stat strong{display:block;font-size:22px}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.exercise{padding:13px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exname{font-weight:800;font-size:14px}.sets{color:var(--muted);font-size:11px;margin-top:4px}.setrow{display:grid;grid-template-columns:28px 1fr 1fr 62px;gap:6px;align-items:center;margin-top:8px}.setrow label{font-size:10px;color:var(--muted)}input{width:100%;min-width:0;background:#090909;color:white;border:1px solid #444;border-radius:8px;padding:10px 7px;font-size:14px}input::placeholder{color:#777}.done{background:#173322;border-color:#28603c;color:#a6efbd}
+.sectiontitle{font-size:16px;font-weight:900;margin:2px 0 12px}.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.cycleday{padding:10px 6px;border-radius:10px;background:#202020;border:1px solid var(--line);text-align:center;font-size:11px}.cycleday b{display:block;font-size:13px;margin-bottom:4px}.cycleday.current{border:2px solid var(--red);background:#291014}.cycleday.rest{color:#aaa}
+.listitem{padding:12px 0;border-top:1px solid var(--line)}.listitem:first-child{border-top:0}.muted{color:var(--muted)}.small{font-size:11px}.timer{font-size:38px;font-weight:900;text-align:center;margin:8px}.timercontrols{display:flex;gap:8px;justify-content:center}
+footer{position:fixed;bottom:0;left:0;right:0;background:#101010ee;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;color:#777;font-size:10px;letter-spacing:2px}
+.hidden{display:none!important}.notice{font-size:11px;color:#aaa;line-height:1.5}.red{color:#ff6470}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:600px){main{padding-top:22px}.tabs{max-width:520px}.setrow{grid-template-columns:35px 1fr 1fr 75px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NO PEP <b>IN MY STEP</b></div><h1>NPS TRAINING</h1><div class="tag">BUILD MUSCLE · GET STRONGER · STAY CONSISTENT</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="today">TODAY</button><button class="tab" data-tab="cycle">SPLIT</button><button class="tab" data-tab="history">HISTORY</button><button class="tab" data-tab="progress">PROGRESS</button>
+</nav>
+<section id="today"></section><section id="cycle" class="hidden"></section><section id="history" class="hidden"></section><section id="progress" class="hidden"></section>
+</main>
+<footer>NPS TRAINING · PERSONAL EDITION</footer>
+<script>
+const plan=[
+ {name:"Chest & Back",focus:"Chest · Lats · Upper back",items:[["Incline dumbbell press","3 × 8–12"],["Flat machine chest press","3 × 8–12"],["Pec deck","3 × 12–15"],["Lat pulldown","3 × 8–12"],["Chest-supported row","3 × 8–12"],["Straight-arm pulldown","2 × 12–15"]]},
+ {name:"Quads & Shoulders",focus:"Quadriceps · Delts",items:[["Hack squat","3 × 8–12"],["Leg press","3 × 10–12"],["Leg extensions","3 × 12–15"],["Seated shoulder press","3 × 8–12"],["Cable lateral raises","4 × 12–15"],["Reverse pec deck","3 × 12–15"]]},
+ {name:"Arms & Hamstrings",focus:"Biceps · Triceps · Hamstrings · Calves",items:[["EZ-bar curls","3 × 8–12"],["Incline dumbbell curls","3 × 10–12"],["Rope tricep pushdowns","3 × 10–15"],["Overhead tricep extensions","3 × 10–12"],["Romanian deadlifts","3 × 8–12"],["Seated leg curls","3 × 10–15"],["Standing calf raises","3 × 12–15"]]},
+ {name:"REST",focus:"Recovery · Walking · Sleep",items:[]},
+ {name:"Upper Body",focus:"Chest · Back · Side delts · Rear delts",items:[["Incline machine press","3 × 8–12"],["Seated cable row","3 × 8–12"],["Neutral-grip lat pulldown","3 × 10–12"],["Cable chest fly","2 × 12–15"],["Cable lateral raises","3 × 12–15"],["Rear delt fly","3 × 12–15"]]},
+ {name:"Legs",focus:"Quads · Hamstrings · Glutes · Calves",items:[["Smith machine squat","3 × 8–12"],["Bulgarian split squat","3 × 10 each leg"],["Leg extensions","2 × 12–15"],["Lying leg curl","3 × 10–15"],["Hip thrusts","3 × 10–12"],["Seated calf raises","3 × 12–15"]]},
+ {name:"Shoulders & Arms",focus:"Delts · Biceps · Triceps · Core",items:[["Dumbbell shoulder press","3 × 8–12"],["Cable lateral raises","4 × 12–15"],["Reverse pec deck","3 × 12–15"],["Preacher curls","3 × 10–12"],["Hammer curls","2 × 12"],["Tricep pushdowns","3 × 10–15"],["Cable crunches","3 × 15"]]},
+ {name:"REST",focus:"Recovery · Walking · Sleep",items:[]}
+];
+const KEY="nps-training-v1";
+let data=JSON.parse(localStorage.getItem(KEY)||'{"cycleStart":null,"logs":[],"measurements":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dayIndex(){if(!data.cycleStart)return 0;let days=Math.floor((Date.now()-data.cycleStart)/86400000);return ((days%8)+8)%8}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function tab(name){document.querySelectorAll("section").forEach(s=>s.classList.toggle("hidden",s.id!==name));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));render()}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+function currentLog(){let d=dayIndex(),date=new Date().toISOString().slice(0,10);return data.logs.find(l=>l.date===date&&l.day===d)}
+function renderToday(){
+ let d=dayIndex(),p=plan[d],log=currentLog();
+ let html=`<div class="card"><div class="row"><div><div class="eyebrow">8-day training rotation</div><div class="daytitle">DAY ${d+1} · ${p.name}</div><div class="sub">${p.focus}</div></div><span class="pill">${p.items.length?"TRAINING":"RECOVERY"}</span></div><div class="sub" style="margin-top:12px">3 days on · 1 day off · 3 days on · 1 day off</div></div>`;
+ html+=`<div class="grid2"><div class="stat"><strong>${data.logs.length}</strong><span>Workouts logged</span></div><div class="stat"><strong>${data.measurements.length}</strong><span>Progress entries</span></div></div>`;
+ if(d===3||d===7){html+=`<div class="card"><div class="sectiontitle">Recovery day</div><p class="sub">Let your body recover. Light walking is optional. Eat well, hydrate and get good sleep.</p><button class="primary" onclick="advanceCycle()">Start next 8-day cycle</button></div>`}
+ else {
+ html+=`<div class="card"><div class="row"><div class="sectiontitle">Today's exercises</div><button class="ghost" onclick="startTimer()">Rest timer</button></div><div id="timerbox" class="hidden"><div class="timer" id="timer">01:30</div><div class="timercontrols"><button class="secondary" onclick="timerSet(60)">60s</button><button class="secondary" onclick="timerSet(90)">90s</button><button class="secondary" onclick="timerSet(120)">120s</button><button class="ghost" onclick="timerStop()">Stop</button></div></div>`;
+ p.items.forEach((it,i)=>{let sets=parseInt(it[1])||3;html+=`<div class="exercise"><div class="row"><div><div class="exname">${esc(it[0])}</div><div class="sets">${esc(it[1])}</div></div><span class="pill">EX ${i+1}</span></div>`;
+ for(let s=1;s<=sets;s++){let old=log?.entries?.[i]?.sets?.[s-1]||{};html+=`<div class="setrow"><label>SET ${s}</label><input aria-label="weight" placeholder="kg" inputmode="decimal" value="${esc(old.weight||"")}" onchange="putSet(${i},${s-1},'weight',this.value)"><input aria-label="reps" placeholder="reps" inputmode="numeric" value="${esc(old.reps||"")}" onchange="putSet(${i},${s-1},'reps',this.value)"><button class="ghost ${old.done?'done':''}" onclick="toggleSet(${i},${s-1})">${old.done?'DONE':'Done'}</button></div>`}
+ html+=`</div>`});
+ html+=`<button class="primary" style="width:100%;margin-top:12px" onclick="finishWorkout()">SAVE WORKOUT</button><p class="notice">Your sets save automatically on this iPhone as you enter them.</p></div>`;
+ }
+ return html;
+}
+function renderCycle(){let d=dayIndex();return `<div class="card"><div class="sectiontitle">Your 8-day rotation</div><div class="cycle">${plan.map((p,i)=>`<div class="cycleday ${i===d?'current':''} ${p.name==='REST'?'rest':''}"><b>DAY ${i+1}</b>${p.name}</div>`).join("")}</div><p class="notice" style="margin-top:13px">The rotation follows the order continuously, not Monday to Sunday. Your next workout is determined by the cycle day.</p><button class="secondary" onclick="resetCycle()">Reset cycle to Day 1</button></div>${plan.map((p,i)=>`<div class="card"><div class="eyebrow">DAY ${i+1}</div><div class="daytitle">${p.name}</div><div class="sub">${p.focus}</div>${p.items.map(x=>`<div class="listitem row"><span>${esc(x[0])}</span><span class="muted small">${esc(x[1])}</span></div>`).join("")||'<p class="sub">Recovery, light activity and sleep.</p>'}</div>`).join("")}`}
+function renderHistory(){let logs=[...data.logs].sort((a,b)=>b.timestamp-a.timestamp);return `<div class="card"><div class="sectiontitle">Workout history</div>${logs.length?logs.map(l=>`<div class="listitem"><div class="row"><b>Day ${l.day+1} · ${esc(plan[l.day].name)}</b><span class="muted small">${l.date}</span></div><div class="sub">${l.entries.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0)} sets marked complete</div></div>`).join(""):'<div class="empty">No workouts saved yet. Log your first session to start building your history.</div>'}</div><div class="card"><div class="sectiontitle">Data & privacy</div><p class="notice">Your workout data is stored locally in this browser on this iPhone. It is not automatically synced to another device. Use Export backup regularly to keep a copy.</p><button class="secondary" onclick="exportData()">Export backup</button> <button class="ghost" onclick="importData()">Import backup</button></div>`}
+function renderProgress(){let m=data.measurements;return `<div class="card"><div class="sectiontitle">Progress check-in</div><div class="sub">Record your bodyweight and measurements when you want to compare progress.</div><div class="grid2" style="margin-top:12px"><label class="small">Bodyweight (kg)<input id="bw" type="number" step=".1" placeholder="e.g. 95.5"></label><label class="small">Waist (cm)<input id="waist" type="number" step=".1" placeholder="Optional"></label></div><button class="primary" style="width:100%;margin-top:12px" onclick="addMeasurement()">SAVE CHECK-IN</button></div><div class="card"><div class="sectiontitle">Check-in history</div>${m.length?[...m].reverse().map(x=>`<div class="listitem row"><span>${x.date}</span><b>${x.weight?x.weight+' kg':'—'} ${x.waist?' · '+x.waist+' cm waist':''}</b></div>`).join(""):'<div class="empty">Your check-ins will appear here.</div>'}</div><div class="card"><div class="sectiontitle">Training principles</div><p class="notice">Aim to finish most working sets with 1–3 good reps left. When you reach the top of the rep range with solid technique, increase the weight slightly. Track recovery and adjust if performance or joints suffer.</p></div>`}
+function render(){let id=document.querySelector("section:not(.hidden)")?.id;if(id==="today")document.getElementById("today").innerHTML=renderToday();if(id==="cycle")document.getElementById("cycle").innerHTML=renderCycle();if(id==="history")document.getElementById("history").innerHTML=renderHistory();if(id==="progress")document.getElementById("progress").innerHTML=renderProgress()}
+function ensureLog(){let d=dayIndex(),date=new Date().toISOString().slice(0,10);let l=data.logs.find(x=>x.date===date&&x.day===d);if(!l){l={date,day:d,timestamp:Date.now(),entries:plan[d].items.map(x=>({sets:Array((parseInt(x[1])||3)).fill(0).map(()=>({weight:"",reps:"",done:false}))}))};data.logs.push(l)}return l}
+function putSet(i,s,k,v){let l=ensureLog();l.entries[i].sets[s][k]=v;save()}
+function toggleSet(i,s){let l=ensureLog();l.entries[i].sets[s].done=!l.entries[i].sets[s].done;save();render()}
+function finishWorkout(){let l=ensureLog();l.finished=true;l.timestamp=Date.now();save();alert("Workout saved. Good work.");}
+function advanceCycle(){if(!data.cycleStart)data.cycleStart=Date.now();else data.cycleStart-=86400000;save();render()}
+function resetCycle(){if(confirm("Reset your rotation to Day 1? Your workout history will stay saved.")){data.cycleStart=Date.now();save();tab("today")}}
+function addMeasurement(){let w=document.getElementById("bw").value,wa=document.getElementById("waist").value;if(!w&&!wa){alert("Enter at least one measurement.");return}data.measurements.push({date:new Date().toISOString().slice(0,10),weight:w,waist:wa});save();render()}
+let timerInt=null,remaining=90;
+function startTimer(){document.getElementById("timerbox").classList.remove("hidden");timerSet(90)}
+function timerSet(n){clearInterval(timerInt);remaining=n;updateTimer();timerInt=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerInt);if(navigator.vibrate)navigator.vibrate([250,100,250]);}},1000)}
+function updateTimer(){let el=document.getElementById("timer");if(el)el.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function timerStop(){clearInterval(timerInt);document.getElementById("timerbox").classList.add("hidden")}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nps-training-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(){let input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.onchange=()=>{let f=input.files[0],r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.logs||!x.measurements)throw Error();data=x;save();render();alert("Backup imported.")}catch(e){alert("That backup file couldn't be read.")}};r.readAsText(f)};input.click()}
+if(!data.cycleStart){data.cycleStart=Date.now();save()}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
